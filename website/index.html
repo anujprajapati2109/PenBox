@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 AnujScan Pro - Online Security Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-rocket"></i> AnujScan Pro</h1>
+            <p>Advanced Online Security Scanner & Penetration Testing Tool</p>
+        </header>
+
+        <!-- Scanner Interface -->
+        <div class="scanner-container">
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="targetInput" placeholder="Enter target domain/IP (e.g., example.com)" />
+                    <select id="scanType">
+                        <option value="whois">🌐 WHOIS Lookup</option>
+                        <option value="subdomain">🔍 Subdomain Scanner</option>
+                        <option value="headers">📊 HTTP Headers</option>
+                        <option value="ports">🚪 Port Scanner</option>
+                        <option value="ssl">🔒 SSL Certificate</option>
+                        <option value="directory">📁 Directory Brute-Force</option>
+                    </select>
+                    <button id="scanBtn" onclick="startScan()">
+                        <i class="fas fa-search"></i> Run Scan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="status-text" id="statusText">Initializing scan...</div>
+                <div class="loading-animation" id="loadingAnimation">⠋</div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <div class="results-tabs">
+                    <button class="tab-btn active" onclick="switchTab('console')">
+                        <i class="fas fa-terminal"></i> Console
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('results')">
+                        <i class="fas fa-chart-bar"></i> Results
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('export')">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="console-tab" class="tab-pane active">
+                        <div class="console-output" id="consoleOutput">
+                            <div class="console-line">
+                                <span class="prompt">anujscan@web:~$</span> 
+                                <span class="text">Welcome to AnujScan Pro Web Interface</span>
+                            </div>
+                            <div class="console-line">
+                                <span class="prompt">anujscan@web:~$</span> 
+                                <span class="text">Enter a target and select scan type to begin</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="results-tab" class="tab-pane">
+                        <div class="results-display" id="resultsDisplay">
+                            <div class="no-results">
+                                <i class="fas fa-search"></i>
+                                <p>No scan results yet. Run a scan to see results here.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="export-tab" class="tab-pane">
+                        <div class="export-options">
+                            <h3>Export Results</h3>
+                            <button onclick="exportResults('json')" class="export-btn">
+                                <i class="fas fa-file-code"></i> Export as JSON
+                            </button>
+                            <button onclick="exportResults('txt')" class="export-btn">
+                                <i class="fas fa-file-alt"></i> Export as TXT
+                            </button>
+                            <button onclick="exportResults('csv')" class="export-btn">
+                                <i class="fas fa-file-csv"></i> Export as CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ by Anuj Prajapati | <a href="https://github.com/anuj/anujscan-pro" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

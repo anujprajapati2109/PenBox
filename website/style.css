@@ -1,0 +1,354 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+    color: #dcdcdc;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px 0;
+    background: linear-gradient(135deg, #007acc 0%, #005a9e 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 122, 204, 0.3);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: #e8f4fd;
+    opacity: 0.9;
+}
+
+/* Scanner Container */
+.scanner-container {
+    background: #2d2d2d;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid #444;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 30px;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#targetInput {
+    flex: 2;
+    padding: 15px 20px;
+    background: #1e1e1e;
+    border: 2px solid #555;
+    border-radius: 8px;
+    color: #dcdcdc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#targetInput:focus {
+    outline: none;
+    border-color: #007acc;
+    box-shadow: 0 0 10px rgba(0, 122, 204, 0.3);
+}
+
+#scanType {
+    flex: 1;
+    padding: 15px 20px;
+    background: #1e1e1e;
+    border: 2px solid #555;
+    border-radius: 8px;
+    color: #dcdcdc;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#scanBtn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #007acc 0%, #005a9e 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 122, 204, 0.3);
+}
+
+#scanBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 122, 204, 0.4);
+}
+
+#scanBtn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Progress Section */
+.progress-section {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #1e1e1e;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #007acc, #00aaff);
+    width: 0%;
+    transition: width 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.status-text {
+    font-size: 16px;
+    color: #00aaff;
+    margin-bottom: 10px;
+}
+
+.loading-animation {
+    font-size: 24px;
+    color: #007acc;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results Section */
+.results-section {
+    background: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.results-tabs {
+    display: flex;
+    background: #333;
+    border-bottom: 1px solid #444;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px 20px;
+    background: transparent;
+    color: #dcdcdc;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.tab-btn:hover {
+    background: #444;
+}
+
+.tab-btn.active {
+    background: #007acc;
+    color: white;
+}
+
+.tab-content {
+    min-height: 400px;
+}
+
+.tab-pane {
+    display: none;
+    padding: 20px;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* Console Output */
+.console-output {
+    background: #000;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.console-line {
+    margin-bottom: 5px;
+}
+
+.prompt {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.text {
+    color: #dcdcdc;
+}
+
+.error {
+    color: #ff4444;
+}
+
+.success {
+    color: #00ff00;
+}
+
+.warning {
+    color: #ffaa00;
+}
+
+/* Results Display */
+.results-display {
+    padding: 20px;
+}
+
+.no-results {
+    text-align: center;
+    color: #888;
+    padding: 50px 20px;
+}
+
+.no-results i {
+    font-size: 48px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.result-item {
+    background: #333;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #007acc;
+}
+
+.result-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00aaff;
+}
+
+.result-content {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* Export Options */
+.export-options {
+    padding: 20px;
+    text-align: center;
+}
+
+.export-options h3 {
+    margin-bottom: 20px;
+    color: #00aaff;
+}
+
+.export-btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 15px 25px;
+    background: #333;
+    color: #dcdcdc;
+    border: 2px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.export-btn:hover {
+    background: #007acc;
+    border-color: #007acc;
+    color: white;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: #888;
+    font-size: 14px;
+}
+
+.footer a {
+    color: #007acc;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+    }
+    
+    #targetInput, #scanType, #scanBtn {
+        width: 100%;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .results-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        text-align: left;
+    }
+}

@@ -1,0 +1,32 @@
+[project]
+name = "anujscanpro"
+version = "0.1.0"
+description = "AnujScan Pro - Advanced Recon and Vulnerability Analysis Toolkit"
+authors = [{ name = "Anuj Prajapati", email = "your-email@example.com" }]
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+dependencies = [
+    "requests",
+    "dnspython",
+    "python-whois",
+    "rich",
+    "PyQt6",
+    "httpx",
+    "beautifulsoup4"
+]
+
+[project.optional-dependencies]
+dev = ["build", "twine", "pytest"]
+
+[project.scripts]
+anujscan = "anujscan.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["anujscan*"]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

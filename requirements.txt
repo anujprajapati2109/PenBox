@@ -1,0 +1,7 @@
+pyfiglet
+requests
+dnspython
+python-whois
+PyQt6
+rich
+whois
