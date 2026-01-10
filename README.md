@@ -47,19 +47,6 @@ python -m anujscan.cli --target example.com --module subdomain
 
 ## Modules
 
-### XSS Scanner (New!)
-Tests for Cross-Site Scripting vulnerabilities:
-- Reflected XSS detection
-- Common parameter testing
-- Multiple payload variations
-- GET/POST method testing
-
-### Subdomain Scanner (Fixed!)
-- Accurate subdomain counting per domain
-- 2400+ subdomain wordlist
-- HTTP/HTTPS protocol detection
-- Status code categorization
-
 ## Security Notice
 
 This tool is for authorized testing only. Users are responsible for compliance with applicable laws and regulations.
